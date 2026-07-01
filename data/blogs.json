@@ -1,0 +1,540 @@
+[
+  {
+    "id": 1,
+    "title": "Building microservices with Dropwizard, MongoDB & Docker",
+    "topic": "Database",
+    "tags": ["mongodb", "nodejs", "docker"],
+    "image": "./assets/images/blog-1.png",
+    "author": "Julia Walker",
+    "authorImage": "./assets/images/author.png",
+    "date": "Jan 17, 2022",
+    "readTime": "3 min",
+    "summary": "This NoSQL database oriented to documents (by documents like JSON) combines some of the features from relational databases, easy to use and the multi-platform is the best option for scale up and have fault tolerance, load balancing, map reduce, etc.",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "Microservices architecture has become the go-to approach for building scalable, maintainable applications. In this post, I'll walk you through how I built a robust microservices system using Dropwizard, MongoDB, and Docker."
+      },
+      {
+        "type": "heading",
+        "text": "Why Microservices?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Monolithic applications often become difficult to maintain as they grow. Microservices allow you to break down your application into smaller, independent services that can be developed, deployed, and scaled independently. Each service has its own responsibility and communicates with others through well-defined APIs."
+      },
+      {
+        "type": "code",
+        "text": "// Example service configuration\npublic class UserService extends Application<UserServiceConfiguration> {\n    public static void main(String[] args) throws Exception {\n        new UserService().run(args);\n    }\n    \n    @Override\n    public void run(UserServiceConfiguration config, Environment env) {\n        // Register resources, health checks, etc.\n        env.jersey().register(new UserResource());\n    }\n}"
+      },
+      {
+        "type": "heading",
+        "text": "Setting Up Dropwizard"
+      },
+      {
+        "type": "paragraph",
+        "text": "Dropwizard is a Java framework for developing RESTful web services. It brings together stable, mature libraries into a simple, lightweight package. I chose it for its excellent performance and minimal configuration overhead."
+      },
+      {
+        "type": "paragraph",
+        "text": "The key components we need are: Jetty for HTTP handling, Jersey for REST endpoints, Jackson for JSON serialization, and Metrics for monitoring."
+      },
+      {
+        "type": "heading",
+        "text": "Integrating MongoDB"
+      },
+      {
+        "type": "paragraph",
+        "text": "MongoDB's document-oriented model fits perfectly with microservices. Each service can have its own database, or even its own MongoDB instance, ensuring loose coupling. The flexible schema allows us to iterate quickly without costly migrations."
+      },
+      {
+        "type": "paragraph",
+        "text": "We use the MongoDB Java driver and Morphia for object-document mapping. This gives us a clean, type-safe way to interact with our data."
+      },
+      {
+        "type": "heading",
+        "text": "Containerization with Docker"
+      },
+      {
+        "type": "paragraph",
+        "text": "Docker containers ensure that each microservice runs in a consistent environment. We create a Dockerfile for each service and use Docker Compose to orchestrate them locally."
+      },
+      {
+        "type": "code",
+        "text": "# Dockerfile\nFROM openjdk:11-jre-slim\nCOPY target/user-service-1.0.jar /app/service.jar\nWORKDIR /app\nCMD [\"java\", \"-jar\", \"service.jar\", \"server\", \"config.yml\"]"
+      },
+      {
+        "type": "paragraph",
+        "text": "This setup has served me well across multiple production deployments. The combination of Dropwizard's simplicity, MongoDB's flexibility, and Docker's portability creates a powerful stack for modern microservices."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Fast web page loading on a $20 feature phone",
+    "topic": "Web Performance",
+    "tags": ["webperf", "optimize", "performance", "mobile"],
+    "image": "./assets/images/blog-2.png",
+    "author": "Julia Walker",
+    "authorImage": "./assets/images/author.png",
+    "date": "Dec 10, 2021",
+    "readTime": "2 min",
+    "summary": "Feature phones are affordable (under $20-25), low-end devices enabling 100s of millions of users in developing countries to leverage the web. Think of them as a light version of a smart phone.",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "When we think about web performance, we often focus on high-end smartphones and fast desktop connections. But what about the billions of users accessing the web on low-end devices? In this article, I share strategies for delivering fast experiences on $20 feature phones."
+      },
+      {
+        "type": "heading",
+        "text": "Understanding the Challenge"
+      },
+      {
+        "type": "paragraph",
+        "text": "Feature phones typically have limited RAM (128-512MB), slow processors, and small screens. They often connect over 2G or 3G networks with high latency. A page that loads in 2 seconds on a flagship phone might take 30+ seconds on a feature phone."
+      },
+      {
+        "type": "heading",
+        "text": "Key Optimization Strategies"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Minimize JavaScript: Keep bundle sizes under 100KB gzipped",
+          "Optimize images: Use WebP with fallback, serve responsive sizes",
+          "Leverage server-side rendering: Send HTML-first, enhance later",
+          "Use critical CSS: Inline above-the-fold styles",
+          "Implement lazy loading: Load below-the-fold content on demand"
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Measuring What Matters"
+      },
+      {
+        "type": "paragraph",
+        "text": "Time-to-Interactive (TTI) and First Contentful Paint (FCP) are the metrics that matter most on low-end devices. Use tools like WebPageTest with emulated device profiles to test under real-world conditions."
+      },
+      {
+        "type": "blockquote",
+        "text": "The web should work for everyone, regardless of their device. Performance is a human right."
+      },
+      {
+        "type": "paragraph",
+        "text": "By adopting these practices, I've seen page load times improve by 5-10x on feature phones. The key is to start with a performance budget and optimize relentlessly."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Accessibility Tips for Web Developers",
+    "topic": "Accessibility",
+    "tags": ["a11y", "inclusion", "mobility"],
+    "image": "./assets/images/blog-3.png",
+    "author": "Julia Walker",
+    "authorImage": "./assets/images/author.png",
+    "date": "Nov 28, 2021",
+    "readTime": "4 min",
+    "summary": "It's awesome to build sites that are inclusive and accessible to everyone. There are at least six key areas of disability we can optimize for: visual, hearing, mobility, cognition, speech and neural.",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "Accessibility isn't just a nice-to-have — it's a fundamental aspect of good web development. In this guide, I'll share practical tips that every web developer can implement to make their sites more inclusive."
+      },
+      {
+        "type": "heading",
+        "text": "The Six Key Areas of Disability"
+      },
+      {
+        "type": "paragraph",
+        "text": "The Web Content Accessibility Guidelines (WCAG) categorize disabilities into six main areas. Understanding these helps us build better, more inclusive experiences."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Visual: Blindness, low vision, color blindness — need screen readers, high contrast, and text alternatives",
+          "Hearing: Deafness and hard of hearing — need captions and transcripts for audio content",
+          "Mobility: Limited fine motor control — need keyboard-only navigation and larger click targets",
+          "Cognition: Learning disabilities, memory issues — need clear language and consistent navigation",
+          "Speech: Speech impairments — need alternatives to voice input",
+          "Neural: Epilepsy, migraines — need to avoid flashing content and provide reduced motion options"
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Quick Wins for Developers"
+      },
+      {
+        "type": "code",
+        "text": "<!-- Always use semantic HTML -->\n<nav aria-label=\"Main navigation\">\n  <ul>\n    <li><a href=\"/\">Home</a></li>\n    <li><a href=\"/about\">About</a></li>\n  </ul>\n</nav>\n\n<!-- Add alt text to images -->\n<img src=\"chart.png\" alt=\"Revenue growth chart showing 40% increase in Q4\">\n\n<!-- Use proper heading hierarchy -->\n<h1>Page Title</h1>\n  <h2>Section Title</h2>\n    <h3>Sub-section Title</h3>"
+      },
+      {
+        "type": "paragraph",
+        "text": "Start with semantic HTML — it's the foundation of accessibility. Screen readers and other assistive technologies rely on proper markup to convey meaning. Then add ARIA attributes where native semantics aren't enough."
+      },
+      {
+        "type": "blockquote",
+        "text": "The power of the Web is in its universality. Access by everyone regardless of disability is an essential aspect. — Tim Berners-Lee"
+      },
+      {
+        "type": "heading",
+        "text": "Testing Your Work"
+      },
+      {
+        "type": "paragraph",
+        "text": "Use tools like axe DevTools, WAVE, and Lighthouse to audit your pages. But don't rely solely on automated tools — manual testing with a screen reader like NVDA or VoiceOver is essential."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Dynamically Securing Databases using Hashicorp Vault",
+    "topic": "Database",
+    "tags": ["mongodb", "security", "nodejs"],
+    "image": "./assets/images/blog-4.png",
+    "author": "Julia Walker",
+    "authorImage": "./assets/images/author.png",
+    "date": "Nov 20, 2021",
+    "readTime": "4 min",
+    "summary": "Nowadays, it's hard to profoundly talk about security in the IT industry, since it has to be considered on so many different levels: from securing code chunks, securing containers, up to securing complex infrastructures.",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "Database security is a critical concern in modern infrastructure. Hashicorp Vault provides a powerful solution for managing database credentials dynamically, reducing the risk of credential exposure."
+      },
+      {
+        "type": "heading",
+        "text": "The Problem with Static Credentials"
+      },
+      {
+        "type": "paragraph",
+        "text": "Traditional database security relies on static credentials embedded in configuration files or environment variables. These credentials are long-lived and, if compromised, give an attacker persistent access to your data."
+      },
+      {
+        "type": "heading",
+        "text": "How Vault Solves This"
+      },
+      {
+        "type": "paragraph",
+        "text": "Vault provides dynamic secrets: credentials that are generated on-demand, with automatic lease management and rotation. Each application instance gets its own temporary credentials that expire after a configured TTL."
+      },
+      {
+        "type": "code",
+        "text": "# Enable the database secrets engine\nvault secrets enable database\n\n# Configure a MongoDB connection\nvault write database/config/mongodb \\\n    plugin_name=mongodb-database-plugin \\\n    allowed_roles=\"dynamic-role\" \\\n    connection_url=\"mongodb://{{username}}:{{password}}@mongodb.example.com:27017/admin\"\n\n# Create a dynamic role\nvault write database/roles/dynamic-role \\\n    db_name=mongodb \\\n    creation_statements='{ \"db\": \"admin\", \"roles\": [{ \"role\": \"readWrite\", \"db\": \"myapp\" }] }' \\\n    default_ttl=\"1h\" \\\n    max_ttl=\"24h\""
+      },
+      {
+        "type": "paragraph",
+        "text": "Vault integrates seamlessly with most major databases including PostgreSQL, MongoDB, MySQL, and more. The setup involves enabling the database secrets engine, configuring a connection, and defining roles."
+      },
+      {
+        "type": "heading",
+        "text": "Best Practices"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Set appropriate TTLs: Match the lifetime of your application process",
+          "Use short-lived credentials: 1 hour or less for dynamic secrets",
+          "Audit access: Enable Vault audit logging to track who requested credentials",
+          "Implement rotation: Use Vault's built-in rotation for static secrets",
+          "Monitor leases: Set up alerts for lease expiration and renewal failures"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Adaptive Loading - Improving Web Performance on low-end devices",
+    "topic": "Web Performance",
+    "tags": ["webperf", "optimize", "performance"],
+    "image": "./assets/images/blog-5.png",
+    "author": "Julia Walker",
+    "authorImage": "./assets/images/author.png",
+    "date": "Nov 10, 2021",
+    "readTime": "3 min",
+    "summary": "Adaptive Loading: Do not just respond based on screen size, adapt based on actual device hardware. Any user can have a slow experience. In a world with widely varying device capabilities, a one-size fits all experience may not always work.",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "Adaptive loading is the practice of tailoring your web experience based on the actual hardware capabilities of the user's device — not just the screen size. This goes beyond responsive design to truly adapt to device constraints."
+      },
+      {
+        "type": "heading",
+        "text": "Why Adaptive Loading Matters"
+      },
+      {
+        "type": "paragraph",
+        "text": "The gap between high-end and low-end devices continues to widen. A flagship phone might have 12GB of RAM and a powerful GPU, while a budget device in an emerging market might have 2GB RAM and an entry-level processor. A one-size-fits-all approach leaves users on low-end devices with a poor experience."
+      },
+      {
+        "type": "heading",
+        "text": "Implementation Strategies"
+      },
+      {
+        "type": "code",
+        "text": "// Detect device capabilities using the Device Memory API\nconst deviceMemory = navigator.deviceMemory || 4; // GB\nconst connection = navigator.connection || {};\nconst effectiveType = connection.effectiveType || '4g';\n\nif (deviceMemory <= 2 || effectiveType === '2g' || effectiveType === 'slow-2g') {\n  // Load a lightweight version of the app\n  loadLightweightAssets();\n} else {\n  // Load the full experience\n  loadFullAssets();\n}"
+      },
+      {
+        "type": "heading",
+        "text": "What to Adapt"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Image quality: Serve lower resolution images on low-end devices",
+          "Animation complexity: Reduce or disable animations on devices with limited GPU",
+          "JavaScript bundles: Defer non-critical scripts or load lighter alternatives",
+          "Data prefetching: Reduce aggressive prefetching on slow connections"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The goal is to provide a usable experience for everyone while progressively enhancing for those with capable devices. Start with a baseline that works on the lowest-end device you want to support, then layer on enhancements."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Don't Develop Just for Yourself - A Developer's Checklist to Accessibility",
+    "topic": "Accessibility",
+    "tags": ["a11y", "inclusion"],
+    "image": "./assets/images/blog-6.png",
+    "author": "Julia Walker",
+    "authorImage": "./assets/images/author.png",
+    "date": "Oct 25, 2021",
+    "readTime": "7 min",
+    "summary": "We, as developers, tend to develop sites unconsciously for people like ourselves. If we don't actively pay attention, the sites are often accessible only for certain types of people: Sighted mouse-users, who have good fine motor skills.",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "It's a common trap: we build websites for users like ourselves. We have good vision, use a mouse or trackpad, have fast internet, and are comfortable with technology. But the web is for everyone, and we need to actively design for diversity."
+      },
+      {
+        "type": "heading",
+        "text": "The Accessibility Checklist"
+      },
+      {
+        "type": "paragraph",
+        "text": "Here's my personal checklist that I run through before any launch. These are practical, actionable items that catch the most common accessibility issues."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Can I navigate the entire page using only my keyboard?",
+          "Do all images have meaningful alt text?",
+          "Is the color contrast ratio at least 4.5:1 for normal text?",
+          "Do form inputs have associated labels?",
+          "Are error messages announced by screen readers?",
+          "Does the page work with 200% zoom?",
+          "Are there any flashing or strobing elements?",
+          "Is the focus indicator clearly visible?"
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Tools That Help"
+      },
+      {
+        "type": "paragraph",
+        "text": "I rely on a combination of automated and manual testing tools. Automated tools catch about 30-40% of issues. The rest require human judgment and testing with actual assistive technologies."
+      },
+      {
+        "type": "blockquote",
+        "text": "Accessibility is not a feature. It's a fundamental aspect of user experience design."
+      },
+      {
+        "type": "paragraph",
+        "text": "Start by integrating accessibility into your development workflow from day one. It's much harder to retrofit accessibility than to build it in from the start."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Building a Restful CRUD API with Node JS, Express, and MongoDB",
+    "topic": "Database",
+    "tags": ["mongodb", "nodejs"],
+    "image": "./assets/images/blog-7.png",
+    "author": "Julia Walker",
+    "authorImage": "./assets/images/author.png",
+    "date": "Oct 15, 2021",
+    "readTime": "5 min",
+    "summary": "Application Programming Interface is the abbreviation for API. An API is a software interface that enables two apps to communicate with one another. In other words, an API is a messenger that sends your request to the provider and then returns the response to you.",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "Building a RESTful API is a fundamental skill for modern web developers. In this tutorial, I'll walk through creating a complete CRUD API using Node.js, Express, and MongoDB."
+      },
+      {
+        "type": "heading",
+        "text": "Setting Up the Project"
+      },
+      {
+        "type": "code",
+        "text": "const express = require('express');\nconst mongoose = require('mongoose');\nconst app = express();\n\n// Middleware\napp.use(express.json());\n\n// Connect to MongoDB\nmongoose.connect('mongodb://localhost:27017/myapp', {\n  useNewUrlParser: true,\n  useUnifiedTopology: true\n});\n\n// Define a Schema\nconst userSchema = new mongoose.Schema({\n  name: String,\n  email: String,\n  createdAt: { type: Date, default: Date.now }\n});\n\nconst User = mongoose.model('User', userSchema);\n\n// Routes\napp.get('/api/users', async (req, res) => {\n  const users = await User.find();\n  res.json(users);\n});\n\napp.listen(3000, () => console.log('Server running on port 3000'));"
+      },
+      {
+        "type": "heading",
+        "text": "RESTful Endpoints"
+      },
+      {
+        "type": "paragraph",
+        "text": "A well-designed RESTful API follows consistent conventions. Each resource has a set of standard endpoints for CRUD operations. The key is to keep your routes predictable and your responses consistent."
+      },
+      {
+        "type": "list",
+        "items": [
+          "GET /api/users — List all users",
+          "GET /api/users/:id — Get a single user",
+          "POST /api/users — Create a new user",
+          "PUT /api/users/:id — Update a user",
+          "DELETE /api/users/:id — Delete a user"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Remember to always validate input, handle errors gracefully, and return appropriate HTTP status codes. Your API should communicate clearly with its consumers."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Monitoring Performance with the PageSpeed Insights API",
+    "topic": "Web Performance",
+    "tags": ["webperf", "performance", "optimize"],
+    "image": "./assets/images/blog-8.png",
+    "author": "Julia Walker",
+    "authorImage": "./assets/images/author.png",
+    "date": "Oct 3, 2021",
+    "readTime": "5 min",
+    "summary": "The PageSpeed Insights API provides free access to performance monitoring for web pages and returns data with suggestions for how to improve. The V5 API includes lab data from Lighthouse and real-world data from the Chrome User Experience Report (CrUX).",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "Continuous performance monitoring is essential for maintaining a fast website. The PageSpeed Insights API gives you programmatic access to both lab data (Lighthouse) and field data (Chrome User Experience Report)."
+      },
+      {
+        "type": "heading",
+        "text": "Getting Started with the API"
+      },
+      {
+        "type": "code",
+        "text": "const API_KEY = 'YOUR_API_KEY';\nconst url = 'https://www.example.com';\n\nfetch(`https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${encodeURIComponent(url)}&key=${API_KEY}`)\n  .then(response => response.json())\n  .then(data => {\n    const lighthouse = data.lighthouseResult;\n    console.log('Performance Score:', lighthouse.categories.performance.score * 100);\n    console.log('FCP:', lighthouse.audits['first-contentful-paint'].displayValue);\n    console.log('LCP:', lighthouse.audits['largest-contentful-paint'].displayValue);\n  });"
+      },
+      {
+        "type": "heading",
+        "text": "Setting Up Automated Monitoring"
+      },
+      {
+        "type": "paragraph",
+        "text": "I run PageSpeed Insights daily through a CI/CD pipeline. When scores drop below a threshold, the pipeline alerts the team so we can investigate and fix issues before they impact users."
+      },
+      {
+        "type": "paragraph",
+        "text": "The real power comes from tracking performance over time. A single snapshot doesn't tell you much, but a trend line over weeks and months reveals the impact of your optimizations."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "The best web accessibility tools for developers in 2021",
+    "topic": "Accessibility",
+    "tags": ["a11y", "inclusion", "mobility"],
+    "image": "./assets/images/blog-9.png",
+    "author": "Julia Walker",
+    "authorImage": "./assets/images/author.png",
+    "date": "Sep 13, 2021",
+    "readTime": "7 min",
+    "summary": "The quality of the tools you use defines the speed with which you can diagnose and resolve problems. Each year the landscape changes dramatically in web technologies, and of late the tooling for accessibility is no exception.",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "The accessibility tooling landscape has evolved significantly. From browser extensions to automated testing frameworks, developers now have a wealth of options to ensure their sites are inclusive."
+      },
+      {
+        "type": "heading",
+        "text": "My Tool Stack"
+      },
+      {
+        "type": "list",
+        "items": [
+          "axe DevTools: The gold standard for automated accessibility testing in the browser",
+          "WAVE: Great for visual feedback with icons and indicators overlaid on the page",
+          "Lighthouse: Built into Chrome DevTools, provides accessibility audits with clear guidance",
+          "NVDA Screen Reader: Free, open-source screen reader for Windows testing",
+          "Colour Contrast Analyser: Check color pairs against WCAG standards",
+          "Accessibility Insights: Microsoft's comprehensive testing tool with fast pass and assessment modes"
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Integrating into Your Workflow"
+      },
+      {
+        "type": "paragraph",
+        "text": "The key to effective accessibility testing is integration. Add axe-core to your test suite, run Lighthouse in CI, and do manual screen reader testing before each release. Automation catches regressions, but human testing catches usability issues."
+      },
+      {
+        "type": "blockquote",
+        "text": "Accessibility is not a checklist item. It's a mindset that should permeate every aspect of development."
+      },
+      {
+        "type": "paragraph",
+        "text": "Start small. Pick one tool, learn it well, and add it to your workflow. Then layer on more tools as you build the habit."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "How to connect a React frontend with a NodeJS/Express backend",
+    "topic": "Database",
+    "tags": ["mongodb", "nodejs"],
+    "image": "./assets/images/blog-10.png",
+    "author": "Julia Walker",
+    "authorImage": "./assets/images/author.png",
+    "date": "Sep 21, 2021",
+    "readTime": "4 min",
+    "summary": "The MERN (MongoDB, Express, React, NodeJS) stack is very popular for making full stack applications, utilizing Javascript for both the backend and frontend as well as a document-oriented or non relational database (MongoDB).",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "The MERN stack is one of the most popular choices for full-stack JavaScript development. In this post, I'll show you how to connect a React frontend to a Node.js/Express backend."
+      },
+      {
+        "type": "heading",
+        "text": "Project Structure"
+      },
+      {
+        "type": "code",
+        "text": "my-mern-app/\n  ├── client/          # React frontend\n  │   ├── src/\n  │   └── package.json\n  ├── server/          # Express backend\n  │   ├── routes/\n  │   ├── models/\n  │   └── package.json\n  └── package.json     # Root package.json"
+      },
+      {
+        "type": "heading",
+        "text": "Setting Up the Backend"
+      },
+      {
+        "type": "paragraph",
+        "text": "Start by creating your Express server with the necessary middleware for CORS, JSON parsing, and routing. Then define your routes and connect to MongoDB."
+      },
+      {
+        "type": "code",
+        "text": "// server/index.js\nconst express = require('express');\nconst cors = require('cors');\nconst mongoose = require('mongoose');\n\nconst app = express();\napp.use(cors());\napp.use(express.json());\n\nmongoose.connect(process.env.MONGODB_URI);\n\napp.use('/api/users', require('./routes/users'));\n\napp.listen(5000, () => console.log('Server running on port 5000'));"
+      },
+      {
+        "type": "heading",
+        "text": "Connecting React"
+      },
+      {
+        "type": "paragraph",
+        "text": "In your React app, create a dedicated API service file that centralizes all your API calls. This keeps your components clean and makes error handling consistent."
+      },
+      {
+        "type": "code",
+        "text": "// client/src/services/api.js\nconst API_URL = 'http://localhost:5000/api';\n\nexport const getUsers = async () => {\n  const response = await fetch(`${API_URL}/users`);\n  return response.json();\n};\n\nexport const createUser = async (userData) => {\n  const response = await fetch(`${API_URL}/users`, {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify(userData)\n  });\n  return response.json();\n};"
+      },
+      {
+        "type": "paragraph",
+        "text": "Don't forget to configure your proxy in the React package.json to avoid CORS issues during development, or set up proper CORS headers on your production server."
+      }
+    ]
+  }
+]
